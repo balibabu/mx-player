@@ -14,6 +14,8 @@ export function renderPlayerModal() {
       </div>
 
       <div class="player-overlay absolute inset-0 flex flex-col justify-between transition-opacity duration-300 pointer-events-none [&_button]:pointer-events-auto [&_input]:pointer-events-auto [&_div.pointer-events-auto]:pointer-events-auto" id="player-overlay">
+        <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/70 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/70 to-transparent"></div>
         <div class="player-top flex items-center gap-4 px-6 pt-5">
           <button class="w-10 h-10 rounded-full bg-white/15 border-none grid place-items-center cursor-pointer backdrop-blur hover:bg-white/30 transition" id="player-close-btn">
             ${icon('arrowLeft', 'w-5 h-5 text-white')}
@@ -22,7 +24,7 @@ export function renderPlayerModal() {
         </div>
 
         <div class="player-bottom px-6 pb-6 pt-4 flex flex-col gap-3">
-          <div class="seekbar-container w-full h-5 flex items-center cursor-pointer relative" id="seekbar-box">
+          <div class="seekbar-container pointer-events-auto w-full h-5 flex items-center cursor-pointer relative" id="seekbar-box">
             <div class="seekbar-bg w-full h-[5px] bg-white/25 rounded transition-all" id="seekbar-bg">
               <div class="h-full bg-accent rounded relative" id="seekbar-fill" style="width: 0%;"></div>
             </div>

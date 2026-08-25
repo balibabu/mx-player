@@ -472,7 +472,24 @@ document.addEventListener('fullscreenchange', () => {
 playerModal.addEventListener('mousemove', showOverlay)
 playerModal.addEventListener('touchstart', showOverlay)
 
+let clickTimer = null
+videoElem.addEventListener('click', () => {
+  if (clickTimer) {
+    clearTimeout(clickTimer)
+    clickTimer = null
+  } else {
+    clickTimer = setTimeout(() => {
+      clickTimer = null
+      togglePlay()
+    }, 250)
+  }
+})
+
 playerModal.addEventListener('dblclick', (e) => {
+  if (clickTimer) {
+    clearTimeout(clickTimer)
+    clickTimer = null
+  }
   const width = window.innerWidth
   const clickX = e.clientX
   if (clickX < width * 0.35) {
